@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mini AI Assistant</title>
+<meta name="claude:search" content="A Hinglish mini AI assistant with a simple login and chat box. Type or speak commands to add tasks, save notes, set timers, search the web or ask questions. A voice command chatbot and personal helper.">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#eef1fb;--card:#fff;--ink:#17193b;--mute:#5a5e80;--brand:#3b3fd8;--on:#fff;--hot:#ffb627}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#12132b;--card:#1f2145;--ink:#eef0ff;--mute:#a7abd0;--brand:#8b8fff;--on:#10112a}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#12132b;--card:#1f2145;--ink:#eef0ff;--mute:#a7abd0;--brand:#8b8fff;--on:#10112a}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 'Baloo 2',system-ui,sans-serif}
+main,#login{max-width:34rem;margin:auto;height:100%;padding:1rem;display:flex;flex-direction:column;gap:.6rem}
+[hidden]{display:none!important}
+#login{justify-content:center}
+h1{margin:0;font-size:2rem;line-height:1.15}p{margin:0;color:var(--mute)}
+input,button{font:inherit;border-radius:999px;border:2px solid transparent;padding:.6rem 1rem}
+input{background:var(--card);color:var(--ink);min-width:0;width:100%}
+button{background:var(--brand);color:var(--on);font-weight:700;cursor:pointer}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.ghost{background:none;color:var(--brand);border-color:var(--brand);padding:.2rem .8rem;white-space:nowrap}
+header,form.bar,.chips{display:flex;gap:.5rem;align-items:center}header{justify-content:space-between}
+#log{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:.5rem}
+.m{max-width:85%;padding:.55rem .9rem;border-radius:1.1rem;background:var(--card);white-space:pre-wrap;overflow-wrap:anywhere;align-self:flex-start;border-bottom-left-radius:.2rem}
+.me{align-self:flex-end;background:var(--brand);color:var(--on);border-radius:1.1rem 1.1rem .2rem}
+.m a{color:var(--brand);font-weight:700}
+.chips{overflow-x:auto;flex:none}
+#mic{background:var(--hot);color:#17193b;flex:none}#mic.on{outline:4px solid var(--brand)}
+:root[data-theme=dark]{color-scheme:dark;--bg:#12132b;--card:#1f2145;--ink:#eef0ff;--mute:#a7abd0;--brand:#8b8fff;--on:#10112a}
+body{background:linear-gradient(170deg,var(--sky),var(--bg) 55%) fixed var(--bg)}
+:root{--sky:#bfe0ff}:root[data-theme=dark]{--sky:#2a2470}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--sky:#2a2470}}
+#theme{position:fixed;right:.8rem;bottom:auto;top:calc(env(safe-area-inset-top,0px) + .6rem);z-index:2}
+header{padding-right:3rem;flex-wrap:wrap}header h1{font-size:1.4rem}
+nav{display:flex;gap:.4rem;flex-wrap:wrap}
+.m{box-shadow:0 3px 10px #1b1d5a22}
+#cmds{flex:1;overflow-y:auto;padding:1.6rem .4rem 1rem;display:grid;grid-template-columns:repeat(auto-fill,minmax(9rem,1fr));gap:2.4rem 1rem;align-content:start;filter:drop-shadow(0 6px 8px #1b1d5a33)}
+.cloud{position:relative;background:var(--card);color:var(--ink);border:0;border-radius:3rem;min-height:5rem;padding:.6rem}
+.cloud::before,.cloud::after{content:"";position:absolute;background:var(--card);border-radius:50%;z-index:-1}
+.cloud::before{width:46%;aspect-ratio:1;left:14%;top:-1.3rem}.cloud::after{width:32%;aspect-ratio:1;right:14%;top:-.7rem}
+.cloud{isolation:auto}.cloud span{position:relative;display:block;font-weight:500;font-size:.85rem;color:var(--mute)}.cloud b{position:relative;display:block}
+body{font:15px/1.5 'Plus Jakarta Sans',system-ui,sans-serif}
+main,#login{max-width:44rem}
+h1{letter-spacing:-.02em}
+input,button{border-radius:.8rem}
+input{border-color:#8a8fc055}input:focus{border-color:var(--brand)}
+button{transition:transform .1s}button:active{transform:scale(.96)}
+#login{max-width:25rem;height:auto;min-height:100%;text-align:center}
+#login::before{content:"☁️";font-size:3.5rem;line-height:1}
+header{background:var(--card);padding:.7rem 3.8rem .7rem 1rem;border-radius:1.1rem;box-shadow:0 6px 20px #1b1d5a1f}
+header h1{font-size:1.15rem}
+nav .ghost{border-color:transparent;background:#6c70e01f;font-size:.85rem;padding:.35rem .7rem}
+#theme{top:calc(env(safe-area-inset-top,0px) + 1.6rem);right:max(1.6rem,calc(50% - 20.4rem));background:var(--card)}
+.m{border-radius:1rem 1rem 1rem .25rem;padding:.65rem 1rem}.me{border-radius:1rem 1rem .25rem 1rem;background:linear-gradient(135deg,var(--brand),#7a4fe0)}
+:root[data-theme=dark] .me{color:#fff}
+#bar{background:var(--card);padding:.5rem;border-radius:1.2rem;box-shadow:0 6px 24px #1b1d5a26}
+#bar input{border:0;background:transparent}
+#cmds .cloud{border-radius:3rem}
+main{max-width:76rem;display:grid;grid-template-columns:13rem minmax(0,1fr) 17rem;grid-template-rows:minmax(0,1fr) auto;grid-template-areas:"side mid right" "side bar right"}
+main>header{display:none}
+#side{grid-area:side;display:flex;flex-direction:column;gap:.3rem;background:var(--card);border-radius:1.2rem;padding:.8rem;overflow:auto}
+#side a{color:var(--ink);text-decoration:none;padding:.55rem .7rem;border-radius:.7rem;white-space:nowrap}
+#side a.on{background:var(--brand);color:var(--on)}
+#side b{padding:.3rem .5rem;font-size:1.1rem;white-space:nowrap}
+#side .sp{flex:1}#side #theme{position:static}
+#mid{grid-area:mid;display:flex;flex-direction:column;min-height:0;gap:.6rem}
+#bar{grid-area:bar}#right{grid-area:right;overflow:auto}
+#right,#page{display:flex;flex-direction:column;gap:.6rem}
+#page{flex:1;overflow:auto}
+.box{background:var(--card);border-radius:1rem;padding:.8rem;flex:none;white-space:pre-wrap;overflow-wrap:anywhere}
+.box a,.box button{display:inline-block;margin:.2rem;text-decoration:none}
+#hero{text-align:center;overflow:auto;flex:none;max-height:75%}#hero h2{margin:.2rem}#hero svg{width:8rem;filter:drop-shadow(0 0 1.2rem #3b82f6)}
+#hero button{margin:.2rem;font-size:.82rem}
+#ring{width:6rem;aspect-ratio:1;border-radius:50%;margin:.5rem auto;display:grid;place-items:center}
+#ring i{font-style:normal;background:var(--card);width:4.8rem;aspect-ratio:1;border-radius:50%;display:grid;place-items:center}
+:root[data-theme=dark]{--bg:#050b18;--card:#0e1a30;--sky:#0b1b3d;--brand:#3b82f6;--on:#fff}
+@media(max-width:52rem){main{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"side" "mid" "bar"}#side{flex-direction:row;flex-wrap:nowrap;align-items:center;flex:none;overflow-x:auto;padding:.4rem}#side>*{flex:none}#right{display:none}}
+</style>
+</head>
+<body>
+<button class="ghost" id="theme" aria-label="Light ya dark mode"></button>
+<form id="login">
+<h1>Mini AI Assistant</h1>
+<p>Naam aur 4 digit PIN daalo. Pehli baar ho to yahi PIN set ho jayega.</p>
+<input id="name" placeholder="Aapka naam" required maxlength="30" autocomplete="username">
+<input id="pin" type="password" inputmode="numeric" pattern="\d{4}" placeholder="4 digit PIN" required maxlength="4">
+<button>Login karo</button>
+<p id="err" role="alert"></p>
+<p>Ye demo login hai, asli security nahi. Koi important PIN mat daalna.</p>
+</form>
+<main hidden>
+<header><h1 id="hi"></h1><nav><a href="#chat"><button class="ghost" type="button">💬 Chat</button></a><a href="#commands"><button class="ghost" type="button">☁️ Commands</button></a><button class="ghost" id="out">Logout</button></nav></header>
+<div id="log" aria-live="polite"></div>
+<div id="cmds" hidden></div>
+<form class="bar" id="bar"><button type="button" id="mic">🎤 Bolo</button><input id="cmd" placeholder="Command likho…" autocomplete="off" aria-label="Command"><button>Bhejo</button></form>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let user,data,history=[],session=0,timers=[],sample=null,busy=false;
+const ready=(async()=>{try{sample=await window.claude.use('sample')}catch(e){}})();
+
+function say(text,me){const d=document.createElement('div');d.className='m'+(me?' me':'');d.textContent=text;$('#log').append(d);$('#log').scrollTop=1e9;return d}
+const save=()=>{store.set('mini:'+user,data);window.paint&&paint()};
+
+$('#login').onsubmit=e=>{e.preventDefault();
+ const n=$('#name').value.trim(),p=$('#pin').value;if(!n)return;
+ const k=n.toLowerCase(),old=store.get('mini:'+k);
+ if(old&&old.pin!==p){$('#err').textContent='PIN galat hai. Dobara try karo.';return}
+ user=k;data=old||{pin:p,tasks:[],notes:[]};save();
+ $('#err').textContent='';$('#pin').value='';$('#login').hidden=true;$('main').hidden=false;
+ $('#hi').textContent='Namaste, '+n;$('#log').textContent='';history=[];
+ say('Kya karna hai? Likho ya bolo. "help" se saare commands dikhenge.')};
+$('#out').onclick=()=>{session++;busy=false;timers.forEach(clearTimeout);timers=[];$('main').hidden=true;$('#login').hidden=false;$('#log').textContent=''};
+
+const list=a=>a.length?a.map((x,i)=>(i+1)+'. '+x).join('\n'):'Abhi kuch nahi hai.';
+const drop=(k,n,msg)=>{const i=n-1;if(!data[k][i])return 'Is number par kuch nahi mila.';const [x]=data[k].splice(i,1);save();return msg+x};
+function link(url,label){const d=say('');const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.textContent=label;d.append(a);return 'Upar wale link par tap karo.'}
+const rand=n=>crypto.getRandomValues(new Uint32Array(1))[0]%n;
+const act={
+ add_task:({text})=>{data.tasks.push(String(text));save();return '✅ Task add ho gaya: '+text},
+ show_tasks:()=>list(data.tasks),
+ done_task:({number})=>{if(data.tasks[number-1])data.done=(data.done||0)+1;return drop('tasks',number,'🎉 Complete: ')},
+ add_note:({text})=>{data.notes.push(String(text));save();return '📝 Note save ho gaya.'},
+ show_notes:()=>list(data.notes),
+ delete_note:({number})=>drop('notes',number,'Note hata diya: '),
+ set_timer:({seconds,label})=>{if(!(seconds>0&&seconds<=86400))return 'Timer 1 second se 24 ghante tak ka ho sakta hai.';
+  const d=say(''),end=Date.now()+seconds*1000;
+  const tick=()=>{const s=Math.max(0,Math.ceil((end-Date.now())/1000));d.textContent=s?'⏳ '+(label||'Timer')+': '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):'⏰ Time ho gaya! '+(label||'');
+   if(s)timers.push(setTimeout(tick,500));else try{const c=new AudioContext(),o=c.createOscillator();o.connect(c.destination);o.start();o.stop(c.currentTime+1)}catch(e){}};
+  tick();return 'Timer chalu. Page khula rakhna.'},
+ search_web:({query})=>link('https://www.google.com/search?q='+encodeURIComponent(query),'🔎 Google: '+query),
+ youtube:({query})=>link('https://www.youtube.com/results?search_query='+encodeURIComponent(query),'▶️ YouTube: '+query)
+};
+
+// Card: title, example. Tap karne par example chat box mein aata hai.
+const CARDS=[['🧮 Result','calculate 1250*18/100'],['🌐 Next translate (AI)','translate next: mera naam Rahul hai'],['📰 News','search latest news'],['✉️ Email (AI)','write an email: boss ko 2 din ki leave ke liye'],['✅ Task jodo','task doodh lana'],['📋 Tasks','tasks dikhao'],['🎉 Task poora','task 1 done'],['📝 Note','note meeting 5 baje'],['🗒️ Notes','notes dikhao'],['🗑️ Note hatao','note 1 delete'],['⏳ Timer','5 minute ka timer'],['🔎 Google','search aaj ka mausam'],['▶️ YouTube','youtube lofi songs'],['🧮 Hisaab','25*4+10'],['％ Percent','500 ka 18%'],['🕒 Time','time'],['📅 Date','date'],['🪙 Toss','coin toss'],['🎲 Dice','dice'],['🔐 Password','password banao'],['😄 Joke (AI)','ek joke sunao'],['🌐 Translate (AI)','"aap kaise ho" ko English me likho']];
+const help='Saare commands upar "☁️ Commands" page par hain.';
+
+// Fixed commands bina AI ke turant chalte hain
+function local(t){let m;t=t.trim().replace(/[.?!।]+$/,'');const s=t.toLowerCase();
+ if(m=t.match(/^(?:latest )?news\s*(.*)$/i)||t.match(/^search (?:the )?latest news\s*(.*)$/i))return link('https://news.google.com/search?q='+encodeURIComponent(m[1]||'latest news'),'📰 Latest news '+m[1]);
+ if(m=s.match(/^(?:calculate|show calculated results?( of)?)\s+(.+)/))return local(m[2])||'Calculation aise likho: calculate 25*4';
+ if(s==='help'){location.hash='commands';return help}
+ if(/^((show|mere|my) )?tasks?( list)?( dikhao| batao)?$/.test(s))return act.show_tasks();
+ if(/^((show|mere|my) )?notes?( dikhao| batao)?$/.test(s))return act.show_notes();
+ if(m=s.match(/^task (\d+) (done|complete|delete|hatao|ho gaya)$/))return /delete|hatao/.test(m[2])?drop('tasks',+m[1],'Hata diya: '):act.done_task({number:+m[1]});
+ if(m=s.match(/^note (\d+) (delete|hatao)$/))return act.delete_note({number:+m[1]});
+ if(m=t.match(/^(?:add task|task add(?: karo)?|task)\s*:?\s+(.+)/i)||t.match(/^(.+?)\s+(?:ko )?task (?:me |mein )?(?:add|jodo|likho)(?: karo| do)?$/i))return act.add_task({text:m[1]});
+ if(m=t.match(/^note(?: karo| likho)?\s*:?\s+(.+)/i))return act.add_note({text:m[1]});
+ if(s.includes('timer')&&(m=s.match(/(\d+)\s*(ghant|hour|hr|min|sec)/)))return act.set_timer({seconds:m[1]*(/^(g|h)/.test(m[2])?3600:m[2]==='min'?60:1)});
+ if(m=t.match(/^youtube\s+(.+)/i)||t.match(/^(.+?)\s+youtube (?:par|pe) (?:chalao|dikhao|search karo)$/i))return act.youtube({query:m[1]});
+ if(m=t.match(/^(?:search|google)\s+(.+)/i)||t.match(/^(.+?)\s+(?:search|google) karo$/i))return act.search_web({query:m[1]});
+ if(/^(time|time batao|time kya hai|kitne baje( hain| hai)?)$/.test(s))return new Date().toLocaleTimeString('en-IN');
+ if(/^(date|aaj ki date|aaj kya (date|tareekh) hai)$/.test(s))return new Date().toLocaleDateString('en-IN',{dateStyle:'full'});
+ if(/^(coin )?toss( karo)?$|^coin toss$/.test(s))return rand(2)?'🪙 Heads':'🪙 Tails';
+ if(/^(dice|dice roll|pasa)( karo| fenko)?$/.test(s))return '🎲 '+(rand(6)+1);
+ if(/^password( banao)?$/.test(s)){const c='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789@#$%';return '🔐 '+Array.from({length:14},()=>c[rand(c.length)]).join('')}
+ if(m=s.match(/^([\d.]+) ka ([\d.]+)\s*%$/))return '= '+(m[1]*m[2]/100);
+ const e=s.replace(/[x×]/g,'*').replace(/÷/g,'/');
+ if(/^[\d\s+\-*/().]+$/.test(e)&&/\d\s*[+\-*/]/.test(e)&&!e.includes('**')){try{return '= '+Function('return('+e+')')()}catch(x){return 'Ye calculation samajh nahi aayi.'}}
+ return null}
+
+const S={type:'string'},N={type:'number'};
+const spec={add_task:['Add a to-do',{text:S}],show_tasks:['List to-dos',{}],done_task:['Complete to-do by list number',{number:N}],add_note:['Save a note',{text:S}],show_notes:['List notes',{}],set_timer:['Start a countdown',{seconds:N,label:S}],search_web:['Show a Google search link',{query:S}],youtube:['Show a YouTube search link',{query:S}],delete_note:['Delete note by list number',{number:N}]};
+
+async function run(t){t=t.trim();if(!t||busy)return;$('#cmd').value='';location.hash='chat';say(t,true);
+ const r=local(t);if(r!==null){say(r);return}
+ busy=true;const mine=session,out=say('Soch raha hoon…');
+ try{await ready;if(mine!==session)return;
+  if(!sample){out.textContent='AI abhi available nahi hai. "help" likh kar fixed commands use karo.';return}
+  const tools=Object.entries(spec).map(([name,[description,p]])=>({name,description,inputSchema:{type:'object',properties:p},execute:i=>{if(mine!==session)throw new Error('logged out');return act[name](i||{})}}));
+  const msgs=[...history.slice(-8),{role:'user',content:t}];
+  msgs[0]={role:'user',content:'[You are a mini assistant. Reply briefly in the user\'s language (Hinglish by default), plain text. Use tools to do tasks; never claim an action you did not do. Now: '+new Date().toString()+']\n'+msgs[0].content};
+  const res=await sample(msgs,{tools,cache:false});if(mine!==session)return;
+  out.textContent=res.text;$('#log').append(out);history.push({role:'user',content:t},{role:'assistant',content:res.text||'Ho gaya.'})
+ }catch(e){out.textContent=e.code==='rate_limited'?'Limit ho gayi, thodi der baad try karo.':'AI se jawab nahi mila. "help" wale commands chalte rahenge.'}
+ finally{if(mine===session){busy=false;$('#log').scrollTop=1e9}}}
+
+$('#bar').onsubmit=e=>{e.preventDefault();run($('#cmd').value)};
+CARDS.forEach(([title,ex])=>{const c=document.createElement('button');c.className='cloud';const x=document.createElement('b'),y=document.createElement('span');x.textContent=title;y.textContent=ex;c.append(x,y);c.onclick=()=>{location.hash='chat';$('#cmd').value=ex;$('#cmd').focus()};$('#cmds').append(c)});
+const root=document.documentElement;
+const isDark=()=>root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;
+const icon=()=>$('#theme').textContent=isDark()?'☀️':'🌙';
+const th=store.get('mini-theme')||'dark';if(th)root.dataset.theme=th;icon();
+$('#theme').onclick=()=>{root.dataset.theme=isDark()?'light':'dark';store.set('mini-theme',root.dataset.theme);icon()};
+
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+// Voice assistant: lagataar sunta hai aur bolkar jawab deta hai
+const tts=window.speechSynthesis,spoken=new WeakMap();
+let hands=false,rec=null,voiceOn=store.get('mini-voice')!==false;
+function speak(text){if(!tts||!voiceOn)return;const u=new SpeechSynthesisUtterance(text.replace(/[\p{Extended_Pictographic}•*#]/gu,'').slice(0,300));u.lang='en-IN';tts.speak(u)}
+new MutationObserver(()=>{const d=$('#log').lastElementChild;if(!d||d.classList.contains('me'))return;const t=d.textContent;if(!t||/^(⏳|Soch raha)/.test(t)||spoken.get(d)===t)return;spoken.set(d,t);speak(t)}).observe($('#log'),{childList:true,subtree:true,characterData:true});
+const sound=document.createElement('button');sound.type='button';sound.className='ghost';
+const label=()=>sound.textContent=voiceOn?'🔊 Awaaz on':'🔇 Awaaz off';label();$('header nav').prepend(sound);
+sound.onclick=()=>{voiceOn=!voiceOn;store.set('mini-voice',voiceOn);if(!voiceOn&&tts)tts.cancel();label()};
+function stopVoice(){hands=false;if(rec)rec.abort();$('#mic').classList.remove('on');$('#mic').textContent='🎤 Bolo'}
+const noVoice=()=>{stopVoice();say('Yahan mic nahi chal raha. Mic permission check karo, ya keyboard wale 🎤 button se bolkar type karo.')};
+function listen(){if(!hands||rec||busy||(tts&&(tts.speaking||tts.pending)))return;try{rec=new SR();rec.lang='en-IN';rec.onresult=e=>{const t=e.results[0][0].transcript;if(/^(stop|band karo|ruko)$/i.test(t.trim()))stopVoice();else run(t)};rec.onerror=e=>{if(e.error!=='no-speech'&&e.error!=='aborted')noVoice()};rec.onend=()=>rec=null;rec.start()}catch(e){rec=null;noVoice()}}
+setInterval(listen,700);
+$('#mic').onclick=()=>{if(hands){stopVoice();if(tts)tts.cancel();return}if(!SR)return noVoice();hands=true;location.hash='chat';$('#mic').classList.add('on');$('#mic').textContent='⏹ Roko';listen()};
+$('#out').addEventListener('click',()=>{stopVoice();if(tts)tts.cancel()});
+
+// Dashboard layout
+const el=(tag,id,html)=>{const x=document.createElement(tag);if(id)x.id=id;if(html)x.innerHTML=html;return x};
+const esc=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const PAGES=[['chat','💬 Chat'],['dashboard','📊 Dashboard'],['tasks','✅ Tasks'],['calendar','📅 Calendar'],['notes','📝 Notes'],['integrations','🔗 Integrations'],['options','⚙️ Settings'],['commands','☁️ Commands']];
+const side=el('nav','side','<b>🤖 AI Assistant</b>'+PAGES.map(([k,v])=>'<a href="#'+k+'">'+v+'</a>').join('')+'<span class="sp"></span>'),mid=el('div','mid'),right=el('aside','right'),page=el('div','page');
+const hero=el('div','hero','<h2></h2><p>How can I help you today?</p><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="18" y="8" width="64" height="50" rx="24" fill="#dbe6ff"/><rect x="26" y="17" width="48" height="31" rx="14" fill="#081230"/><circle cx="39" cy="31" r="5" fill="#38bdf8"/><circle cx="61" cy="31" r="5" fill="#38bdf8"/><path d="M42 40q8 6 16 0" stroke="#38bdf8" stroke-width="2.5" fill="none"/><path d="M28 98q0-36 22-36t22 36z" fill="#dbe6ff"/><circle cx="50" cy="80" r="7" fill="#2563eb"/></svg><div></div>');
+['write an email: team ko meeting ka invite','search latest news','translate next: good morning, Hindi me','calculate 45*12'].forEach(x=>{const c=el('button');c.className='ghost';c.textContent=x;c.onclick=()=>run(x);hero.lastChild.append(c)});
+mid.append(hero,$('#log'),$('#cmds'),page);$('main').append(side,mid,$('#bar'),right);
+side.append(sound,$('#theme'),$('#out'));
+const APPS=[['Slack','https://slack.com'],['WhatsApp','https://web.whatsapp.com'],['Gmail','https://mail.google.com'],['Notion','https://notion.so'],['X','https://x.com'],['Instagram','https://instagram.com'],['LinkedIn','https://linkedin.com']];
+const box=(title,body)=>'<div class="box"><b>'+title+'</b>\n'+body+'</div>';
+const apps=()=>box('Quick links',APPS.map(([n,u])=>'<a class="ghost" target="_blank" rel="noopener" href="'+u+'"><button class="ghost" tabindex="-1">'+n+'</button></a>').join(''));
+const items=k=>data.tasks&&esc(list(data[k]));
+function stats(){const d=data.done||0,all=d+data.tasks.length,pc=all?Math.round(d*100/all):0;return box('Productivity','<div id="ring" style="background:conic-gradient(var(--brand) '+pc+'%,#8883 0)"><i>'+pc+'%</i></div>Tasks completed: '+d+'\nPending: '+data.tasks.length+'\nNotes: '+data.notes.length)}
+function month(){const n=new Date(),first=new Date(n.getFullYear(),n.getMonth(),1).getDay(),days=new Date(n.getFullYear(),n.getMonth()+1,0).getDate();let c=Array(first).fill('');for(let i=1;i<=days;i++)c.push(i);return box(n.toLocaleDateString('en-IN',{month:'long',year:'numeric'}),'<div style="display:grid;grid-template-columns:repeat(7,1fr);text-align:center;gap:.4rem;white-space:normal">'+['S','M','T','W','T','F','S',...c].map(x=>'<span'+(x===n.getDate()?' style="background:var(--brand);color:var(--on);border-radius:.5rem"':'')+'>'+x+'</span>').join('')+'</div>')}
+function paint(){if(!data)return;const k=location.hash.slice(1)||'chat',chat=!PAGES.some(x=>x[0]===k)||k==='chat';
+ side.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.hash==='#'+(chat?'chat':k)));
+ $('#log').hidden=!chat;hero.hidden=!chat||$('#log').childElementCount>1;$('#cmds').hidden=k!=='commands';page.hidden=chat||k==='commands';
+ hero.firstChild.textContent=$('#hi').textContent.replace('Namaste,','Hello,')+'! 👋';
+ right.innerHTML=apps()+box('Today’s Tasks',items('tasks'))+stats();
+ page.innerHTML={dashboard:()=>stats()+box('Tasks',items('tasks'))+apps(),tasks:()=>box('Tasks',items('tasks')+'\n\nJodne ke liye: task doodh lana\nPoora karne ke liye: task 1 done'),calendar:month,notes:()=>box('Notes',items('notes')+'\n\nJodne ke liye: note meeting 5 baje'),integrations:()=>apps()+box('Note','Ye sirf links hain, app aapke accounts se connected nahi hai.'),options:()=>box('Settings','Awaaz aur light/dark ke buttons menu ke aakhir mein hain.')}[k]?.()||''}
+addEventListener('hashchange',paint);
+$('#login').addEventListener('submit',()=>{if(!$('main').hidden){location.hash='chat';paint()}});
+new MutationObserver(()=>{if((location.hash||'#chat')==='#chat')hero.hidden=$('#log').childElementCount>1}).observe($('#log'),{childList:true});
+</script>
+</body>
+</html>
