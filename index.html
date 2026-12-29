@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mini AI Assistant</title>
+<meta name="claude:search" content="A Hinglish mini AI assistant with a simple login and chat box. Type or speak commands to add tasks, save notes, set timers, search the web or ask questions. A voice command chatbot and personal helper.">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<button class="ghost" id="theme" aria-label="Light ya dark mode"></button>
+<form id="login">
+<h1>Mini AI Assistant</h1>
+<p>Naam aur 4 digit PIN daalo. Pehli baar ho to yahi PIN set ho jayega.</p>
+<input id="name" placeholder="Aapka naam" required maxlength="30" autocomplete="username">
+<input id="pin" type="password" inputmode="numeric" pattern="\d{4}" placeholder="4 digit PIN" required maxlength="4">
+<button>Login karo</button>
+<p id="err" role="alert"></p>
+<p>Ye demo login hai, asli security nahi. Koi important PIN mat daalna.</p>
+</form>
+<main hidden>
+<header><h1 id="hi"></h1><nav><a href="#chat"><button class="ghost" type="button">💬 Chat</button></a><a href="#commands"><button class="ghost" type="button">☁️ Commands</button></a><button class="ghost" id="out">Logout</button></nav></header>
+<div id="log" aria-live="polite"></div>
+<div id="cmds" hidden></div>
+<form class="bar" id="bar"><button type="button" id="mic">🎤 Bolo</button><input id="cmd" placeholder="Command likho…" autocomplete="off" aria-label="Command"><button>Bhejo</button></form>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
